@@ -1,0 +1,169 @@
+file test.c line 45 function main
+dereference failure: pointer outside object bounds in buffer[(signed long int)index]
+{-1} __CPROVER_alloca_object#1 = NULL
+{-2} __CPROVER_dead_object#1 = NULL
+{-3} __CPROVER_deallocated#1 = NULL
+{-4} __CPROVER_malloc_is_new_array#1 ⇔ false
+{-5} __CPROVER_max_malloc_size!0#1 = 36028797018963968
+{-6} __CPROVER_memory_leak#1 = NULL
+{-7} __CPROVER_new_object#1 = NULL
+{-8} __CPROVER_rounding_mode!0#1 = 0
+{-9} __stdinp#1 = nondet_symbol identifier="symex::nondet0"
+{-10} main::1::output!0@1#2 = 0
+{-11} printf::format!0@1#1 = address_of("Enter the buffer size: "[0])
+{-12} printf::$tmp::return_value___VERIFIER_nondet_int!0@1#2 = nondet_symbol identifier="symex::nondet1"
+{-13} printf::1::result!0@1#2 = printf::$tmp::return_value___VERIFIER_nondet_int!0@1#2
+{-14} printf::va_args!0#1 = {  }
+{-15} printf::1::list!0@1#2 = address_of(printf::va_args!0[0])
+{-16} printf::1::list!0@1#3 = NULL
+{-17} scanf::format!0@1#1 = address_of("%d"[0])
+{-18} scanf::va_arg!0#1 = address_of(main::1::buffer_size!0@1)
+{-19} scanf::va_args!0#1 = { cast(address_of(scanf::va_arg!0), empty*) }
+{-20} scanf::va_args!0#1[[0]] = cast(address_of(scanf::va_arg!0), empty*)
+{-21} scanf::1::list!0@1#2 = address_of(scanf::va_args!0[0])
+{-22} vfscanf::stream!0@1#1 = __stdinp#1
+{-23} vfscanf::format!0@1#1 = address_of("%d"[0])
+{-24} vfscanf::arg!0@1#1 = address_of(scanf::va_args!0[0])
+{-25} vfscanf::$tmp::return_value___VERIFIER_nondet_int!0@1#2 = nondet_symbol identifier="symex::nondet2"
+{-26} vfscanf::1::result!0@1#2 = vfscanf::$tmp::return_value___VERIFIER_nondet_int!0@1#2
+{-27} goto_symex::\guard#1 ⇔ ¬(vfscanf::stream!0@1#1 = __stdinp#1)
+{-28} vfscanf::$tmp::return_value_gcc_builtin_va_arg!0@1#2 = cast(address_of(main::1::buffer_size!0@1), empty*)
+{-29} vfscanf::arg!0@1#2 = address_of(scanf::va_args!0[0]) + 1
+{-30} vfscanf::1::2::a!0@1#2 = cast(address_of(main::1::buffer_size!0@1), empty*)
+{-31} main::1::buffer_size!0@1#2 = nondet_symbol identifier="symex::nondet3"
+{-32} goto_symex::return_value::vfscanf!0#1 = vfscanf::1::result!0@1#2
+{-33} scanf::$tmp::return_value_vfscanf!0@1#2 = goto_symex::return_value::vfscanf!0#1
+{-34} scanf::1::result!0@1#2 = scanf::$tmp::return_value_vfscanf!0@1#2
+{-35} scanf::1::list!0@1#3 = NULL
+{-36} goto_symex::\guard#2 ⇔ ¬(main::1::buffer_size!0@1#2 ≥ 1)
+{-37} printf::format!0@2#1 = address_of("Error: Buffer size must be positive!
+"[0])
+{-38} printf::$tmp::return_value___VERIFIER_nondet_int!0@2#2 = nondet_symbol identifier="symex::nondet4"
+{-39} printf::1::result!0@2#2 = printf::$tmp::return_value___VERIFIER_nondet_int!0@2#2
+{-40} printf::va_args$0!0#1 = {  }
+{-41} printf::1::list!0@2#2 = address_of(printf::va_args$0!0[0])
+{-42} printf::1::list!0@2#3 = NULL
+{-43} goto_symex::return_value::main!0#1 = 1
+{-44} __CPROVER_dead_object#2 = (nondet_symbol identifier="symex::nondet5" ? cast(address_of(main::1::buffer_size!0@1), empty*) : NULL)
+{-45} malloc::malloc_size!0@1#1 = cast(main::1::buffer_size!0@1#2, unsignedbv[64]) * 4
+{-46} malloc::$tmp::return_value___VERIFIER_nondet___CPROVER_bool!0@1#2 ⇔ nondet_symbol identifier="symex::nondet6"
+{-47} malloc::1::1::should_malloc_fail!0@1#2 ⇔ malloc::$tmp::return_value___VERIFIER_nondet___CPROVER_bool!0@1#2
+{-48} goto_symex::\guard#3 ⇔ ¬(¬(cast(main::1::buffer_size!0@1#2, unsignedbv[64]) * 4 ≥ 36028797018963969) ∧ ¬malloc::1::1::should_malloc_fail!0@1#2)
+{-49} goto_symex::return_value::malloc!0#1 = NULL
+{-50} symex_dynamic::dynamic_object_size!0#1 = cast(main::1::buffer_size!0@1#2, unsignedbv[64])
+{-51} symex_dynamic::dynamic_object#1 = nondet_symbol identifier="symex::nondet7"
+{-52} malloc::$tmp::malloc_value!0@1#2 = cast(address_of(symex_dynamic::dynamic_object[0]), empty*)
+{-53} malloc::1::malloc_res!0@1#2 = cast(address_of(symex_dynamic::dynamic_object[0]), empty*)
+{-54} malloc::$tmp::return_value___VERIFIER_nondet___CPROVER_bool$1!0@1#2 ⇔ nondet_symbol identifier="symex::nondet8"
+{-55} malloc::1::record_malloc!0@1#2 ⇔ malloc::$tmp::return_value___VERIFIER_nondet___CPROVER_bool$1!0@1#2
+{-56} __CPROVER_malloc_is_new_array#2 ⇔ false
+{-57} malloc::$tmp::return_value___VERIFIER_nondet___CPROVER_bool$2!0@1#2 ⇔ nondet_symbol identifier="symex::nondet9"
+{-58} malloc::1::record_may_leak!0@1#2 ⇔ malloc::$tmp::return_value___VERIFIER_nondet___CPROVER_bool$2!0@1#2
+{-59} __CPROVER_memory_leak#2 = (malloc::1::record_may_leak!0@1#2 ? cast(address_of(symex_dynamic::dynamic_object[0]), empty*) : NULL)
+{-60} goto_symex::return_value::malloc!0#2 = cast(address_of(symex_dynamic::dynamic_object[0]), empty*)
+{-61} __CPROVER_malloc_is_new_array#3 ⇔ false
+{-62} goto_symex::return_value::malloc!0#3 = (¬goto_symex::\guard#2 ∧ goto_symex::\guard#3 ? NULL : cast(address_of(symex_dynamic::dynamic_object[0]), empty*))
+{-63} __CPROVER_memory_leak#3 = (¬goto_symex::\guard#2 ∧ goto_symex::\guard#3 ? NULL : __CPROVER_memory_leak#2)
+{-64} symex_dynamic::dynamic_object#2 = symex_dynamic::dynamic_object#1
+{-65} symex_dynamic::dynamic_object_size!0#2 = symex_dynamic::dynamic_object_size!0#1
+{-66} main::$tmp::return_value_malloc!0@1#2 = goto_symex::return_value::malloc!0#3
+{-67} main::1::buffer!0@1#2 = cast(main::$tmp::return_value_malloc!0@1#2, floatbv[32]*)
+{-68} goto_symex::\guard#4 ⇔ (main::1::buffer!0@1#2 = NULL)
+{-69} printf::format!0@3#1 = address_of("Error: Memory allocation failed!
+"[0])
+{-70} printf::$tmp::return_value___VERIFIER_nondet_int!0@3#2 = nondet_symbol identifier="symex::nondet10"
+{-71} printf::1::result!0@3#2 = printf::$tmp::return_value___VERIFIER_nondet_int!0@3#2
+{-72} printf::va_args$1!0#1 = {  }
+{-73} printf::1::list!0@3#2 = address_of(printf::va_args$1!0[0])
+{-74} printf::1::list!0@3#3 = NULL
+{-75} goto_symex::return_value::main!0#2 = 1
+{-76} __CPROVER_dead_object#3 = (nondet_symbol identifier="symex::nondet11" ? cast(address_of(main::1::buffer_size!0@1), empty*) : NULL)
+{-77} main::1::3::i!0@1#2 = 0
+{-78} goto_symex::\guard#5 ⇔ (main::1::buffer_size!0@1#2 ≥ 1)
+{-79} rand::$tmp::return_value___VERIFIER_nondet_int!0@1#2 = nondet_symbol identifier="symex::nondet12"
+{-80} rand::1::result!0@1#2 = rand::$tmp::return_value___VERIFIER_nondet_int!0@1#2
+{-81} (¬goto_symex::\guard#2 ∧ ¬goto_symex::\guard#4 ∧ goto_symex::\guard#5) ⇒ (rand::1::result!0@1#2 ≥ 0)
+{-82} goto_symex::return_value::rand!0#1 = rand::1::result!0@1#2
+{-83} main::$tmp::return_value_rand!0@1#2 = goto_symex::return_value::rand!0#1
+{-84} symex_dynamic::dynamic_object#3 = with(symex_dynamic::dynamic_object#2, 0, floatbv_div(floatbv_typecast(main::$tmp::return_value_rand!0@1#2, floatbv[32], 0), 2.147484e+9, 0))
+{-85} main::1::3::i!0@1#3 = 1
+{-86} goto_symex::\guard#6 ⇔ (main::1::buffer_size!0@1#2 ≥ 2)
+{-87} rand::$tmp::return_value___VERIFIER_nondet_int!0@2#2 = nondet_symbol identifier="symex::nondet13"
+{-88} rand::1::result!0@2#2 = rand::$tmp::return_value___VERIFIER_nondet_int!0@2#2
+{-89} (¬goto_symex::\guard#2 ∧ ¬goto_symex::\guard#4 ∧ goto_symex::\guard#5 ∧ goto_symex::\guard#6) ⇒ (rand::1::result!0@2#2 ≥ 0)
+{-90} goto_symex::return_value::rand!0#2 = rand::1::result!0@2#2
+{-91} main::$tmp::return_value_rand!0@2#2 = goto_symex::return_value::rand!0#2
+{-92} symex_dynamic::dynamic_object#4 = with(symex_dynamic::dynamic_object#3, 1, floatbv_div(floatbv_typecast(main::$tmp::return_value_rand!0@2#2, floatbv[32], 0), 2.147484e+9, 0))
+{-93} main::1::3::i!0@1#4 = 2
+{-94} ¬(¬goto_symex::\guard#2 ∧ ¬goto_symex::\guard#4 ∧ goto_symex::\guard#5 ∧ goto_symex::\guard#6)
+{-95} main::1::3::i!0@1#5 = (goto_symex::\guard#5 ? 1 : 0)
+{-96} symex_dynamic::dynamic_object#5 = (goto_symex::\guard#5 ? symex_dynamic::dynamic_object#3 : symex_dynamic::dynamic_object#2)
+{-97} goto_symex::return_value::rand!0#3 = goto_symex::return_value::rand!0#1
+{-98} printf::format!0@4#1 = address_of("Initialized buffer: "[0])
+{-99} printf::$tmp::return_value___VERIFIER_nondet_int!0@4#2 = nondet_symbol identifier="symex::nondet14"
+{-100} printf::1::result!0@4#2 = printf::$tmp::return_value___VERIFIER_nondet_int!0@4#2
+{-101} printf::va_args$2!0#1 = {  }
+{-102} printf::1::list!0@4#2 = address_of(printf::va_args$2!0[0])
+{-103} printf::1::list!0@4#3 = NULL
+{-104} main::1::4::i!0@1#2 = 0
+{-105} goto_symex::\guard#7 ⇔ (main::1::buffer_size!0@1#2 ≥ 1)
+{-106} printf::format!0@5#1 = address_of("%.3f "[0])
+{-107} printf::va_arg!0#1 = symex_dynamic::dynamic_object#5[0]
+{-108} printf::$tmp::return_value___VERIFIER_nondet_int!0@5#2 = nondet_symbol identifier="symex::nondet15"
+{-109} printf::1::result!0@5#2 = printf::$tmp::return_value___VERIFIER_nondet_int!0@5#2
+{-110} printf::va_args$3!0#1 = { cast(address_of(printf::va_arg!0), empty*) }
+{-111} printf::va_args$3!0#1[[0]] = cast(address_of(printf::va_arg!0), empty*)
+{-112} printf::1::list!0@5#2 = address_of(printf::va_args$3!0[0])
+{-113} printf::1::list!0@5#3 = NULL
+{-114} main::1::4::i!0@1#3 = 1
+{-115} goto_symex::\guard#8 ⇔ (main::1::buffer_size!0@1#2 ≥ 2)
+{-116} printf::format!0@6#1 = address_of("%.3f "[0])
+{-117} printf::va_arg$0!0#1 = symex_dynamic::dynamic_object#5[1]
+{-118} printf::$tmp::return_value___VERIFIER_nondet_int!0@6#2 = nondet_symbol identifier="symex::nondet16"
+{-119} printf::1::result!0@6#2 = printf::$tmp::return_value___VERIFIER_nondet_int!0@6#2
+{-120} printf::va_args$4!0#1 = { cast(address_of(printf::va_arg$0!0), empty*) }
+{-121} printf::va_args$4!0#1[[0]] = cast(address_of(printf::va_arg$0!0), empty*)
+{-122} printf::1::list!0@6#2 = address_of(printf::va_args$4!0[0])
+{-123} printf::1::list!0@6#3 = NULL
+{-124} main::1::4::i!0@1#4 = 2
+{-125} ¬(¬goto_symex::\guard#2 ∧ ¬goto_symex::\guard#4 ∧ goto_symex::\guard#7 ∧ goto_symex::\guard#8)
+{-126} main::1::4::i!0@1#5 = (goto_symex::\guard#7 ? 1 : 0)
+{-127} printf::va_arg!0#2 = printf::va_arg!0#1
+{-128} printf::va_args$3!0#2[[0]] = cast(address_of(printf::va_arg!0), empty*)
+{-129} printf::format!0@7#1 = address_of("
+"[0])
+{-130} printf::$tmp::return_value___VERIFIER_nondet_int!0@7#2 = nondet_symbol identifier="symex::nondet17"
+{-131} printf::1::result!0@7#2 = printf::$tmp::return_value___VERIFIER_nondet_int!0@7#2
+{-132} printf::va_args$5!0#1 = {  }
+{-133} printf::1::list!0@7#2 = address_of(printf::va_args$5!0[0])
+{-134} printf::1::list!0@7#3 = NULL
+{-135} printf::format!0@8#1 = address_of("Enter an index (0-%d) to access: "[0])
+{-136} printf::va_arg$1!0#1 = main::1::buffer_size!0@1#2 + -1
+{-137} printf::$tmp::return_value___VERIFIER_nondet_int!0@8#2 = nondet_symbol identifier="symex::nondet18"
+{-138} printf::1::result!0@8#2 = printf::$tmp::return_value___VERIFIER_nondet_int!0@8#2
+{-139} printf::va_args$6!0#1 = { cast(address_of(printf::va_arg$1!0), empty*) }
+{-140} printf::va_args$6!0#1[[0]] = cast(address_of(printf::va_arg$1!0), empty*)
+{-141} printf::1::list!0@8#2 = address_of(printf::va_args$6!0[0])
+{-142} printf::1::list!0@8#3 = NULL
+{-143} scanf::format!0@2#1 = address_of("%d"[0])
+{-144} scanf::va_arg$0!0#1 = address_of(main::1::index!0@1)
+{-145} scanf::va_args$0!0#1 = { cast(address_of(scanf::va_arg$0!0), empty*) }
+{-146} scanf::va_args$0!0#1[[0]] = cast(address_of(scanf::va_arg$0!0), empty*)
+{-147} scanf::1::list!0@2#2 = address_of(scanf::va_args$0!0[0])
+{-148} vfscanf::stream!0@2#1 = __stdinp#1
+{-149} vfscanf::format!0@2#1 = address_of("%d"[0])
+{-150} vfscanf::arg!0@2#1 = address_of(scanf::va_args$0!0[0])
+{-151} vfscanf::$tmp::return_value___VERIFIER_nondet_int!0@2#2 = nondet_symbol identifier="symex::nondet19"
+{-152} vfscanf::1::result!0@2#2 = vfscanf::$tmp::return_value___VERIFIER_nondet_int!0@2#2
+{-153} goto_symex::\guard#9 ⇔ ¬(vfscanf::stream!0@2#1 = __stdinp#1)
+{-154} vfscanf::$tmp::return_value_gcc_builtin_va_arg!0@2#2 = cast(address_of(main::1::index!0@1), empty*)
+{-155} vfscanf::arg!0@2#2 = address_of(scanf::va_args$0!0[0]) + 1
+{-156} vfscanf::1::2::a!0@2#2 = cast(address_of(main::1::index!0@1), empty*)
+{-157} main::1::index!0@1#2 = nondet_symbol identifier="symex::nondet20"
+{-158} goto_symex::return_value::vfscanf!0#2 = vfscanf::1::result!0@2#2
+{-159} scanf::$tmp::return_value_vfscanf!0@2#2 = goto_symex::return_value::vfscanf!0#2
+{-160} scanf::1::result!0@2#2 = scanf::$tmp::return_value_vfscanf!0@2#2
+{-161} scanf::1::list!0@2#3 = NULL
+{-162} goto_symex::\guard#10 ⇔ ¬(¬(main::1::index!0@1#2 ≥ 0) ∨ main::1::index!0@1#2 ≥ main::1::buffer_size!0@1#2)
+├──────────────────────────
+{1} (¬goto_symex::\guard#2 ∧ ¬goto_symex::\guard#4 ∧ goto_symex::\guard#10) ⇒ (cast(object_size(main::1::buffer!0@1#2), unsignedbv[65]) ≥ cast(cast(cast(main::1::index!0@1#2, signedbv[64]), unsignedbv[64]) * 4, unsignedbv[65]) + 4)

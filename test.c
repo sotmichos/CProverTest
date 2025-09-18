@@ -4,6 +4,7 @@
 int main() {
     // Ask user for buffer size
     int buffer_size;
+    int output = NULL;
     printf("Enter the buffer size: ");
     scanf("%d", &buffer_size);
 
@@ -40,11 +41,19 @@ int main() {
     printf("Enter an index (0-%d) to access: ", buffer_size - 1);
     scanf("%d", &index);
 
-    // Check if index is within bounds
-    (index >= 0 && index < buffer_size) ? printf("Value at index %d: %.3f\n", index, buffer[index]) : printf("Error: Index %d is out of bounds! Valid range is 0-%d\n", index, buffer_size - 1);
-   
+    // Check if index is within bounds and assign value to output
+    (index >= 0 && index < buffer_size) ? (output = buffer[index]) : (output = NULL);
+    
     // Buffer Overflow
-    //printf("Value at index %d: %.3f\n", index, buffer[index]);
+    // output = buffer[index];
+    
+    if (output != NULL) {
+        printf("Value at index %d: %.3f\n", index, output);
+    } else {
+        printf("Error!");
+    }
+   
+    
 
     // Free the allocated memory
     free(buffer);
